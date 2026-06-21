@@ -7,16 +7,17 @@
         body {
             font-family: Arial;
             text-align: center;
-            background: linear-gradient(to right, #ffccd5, #ffe6f0);
+            background: linear-gradient(to right, #000000, #1a1a1a);
+            color: white;
             padding-top: 80px;
         }
 
         .box {
-            background: white;
+            background: #111;
             padding: 30px;
             border-radius: 15px;
             display: inline-block;
-            box-shadow: 0 0 25px pink;
+            box-shadow: 0 0 25px #ff4d6d;
         }
 
         input {
@@ -27,31 +28,38 @@
         button {
             padding: 10px 20px;
             margin-top: 10px;
-            background: pink;
+            background: #ff4d6d;
             border: none;
             cursor: pointer;
             border-radius: 10px;
+            color: white;
         }
 
         #secret {
             display: none;
             margin-top: 20px;
         }
+
+        img {
+            width: 220px;
+            border-radius: 15px;
+            margin-top: 15px;
+            opacity: 0;
+            transition: 1s;
+        }
     </style>
 </head>
 
 <body>
 
-<!-- MUSIC -->
 <audio id="bgmusic" loop>
     <source src="music.mp3" type="audio/mpeg">
 </audio>
 
 <div class="box">
-    <h2>🔐 A little surprise for you, Devumwol ❤️</h2>
+    <h2>🦇 A little secret for you, Devumwol ❤️</h2>
 
-    <!-- QUESTION -->
-    <p><b>What did you do that made me fall for you without saying a word? 👀</b></p>
+    <p><b>How much do Batman love Devumwol out of 10? 🖤</b></p>
 
     <input type="text" id="answer" placeholder="Your answer...">
     <br>
@@ -60,20 +68,15 @@
 
     <p id="msg"></p>
 
-    <!-- SECRET PART -->
     <div id="secret">
-        <h3>🎉 You unlocked it, Devumwol ❤️</h3>
+        <h3>🖤 You got it, Devumwol 🖤</h3>
 
-        <!-- HER IMAGE -->
-        <img src="photo.jpg" id="herpic"
-        style="width:200px; border-radius:15px; margin-top:15px; opacity:0; transition:1s; display:none;">
+        <img src="photo.jpg" id="herpic">
 
-        <!-- TYPING TEXT -->
         <p id="typing"></p>
 
-        <!-- FINAL BUTTON -->
         <div id="final" style="display:none;">
-            <p>Listen and read this slowly 💌</p>
+            <p>Open this 😏💌</p>
 
             <a href="love.pdf" target="_blank">
                 <button>Open your surprise 💖</button>
@@ -86,26 +89,23 @@
 function check() {
     let ans = document.getElementById("answer").value.toLowerCase();
 
-    if(ans.includes("eye")) {
+    if(ans === "10") {
 
         document.getElementById("secret").style.display = "block";
         document.getElementById("msg").innerText = "";
 
-        // 🎵 PLAY MUSIC
+        // MUSIC
         document.getElementById("bgmusic").play();
 
-        // 🖼️ SHOW IMAGE WITH FADE
+        // IMAGE FADE
         let pic = document.getElementById("herpic");
-        pic.style.display = "block";
-        setTimeout(() => {
-            pic.style.opacity = 1;
-        }, 100);
+        pic.style.opacity = 1;
 
-        // ✍️ TYPING MESSAGE
-        typeMessage("You always did that… and I noticed ❤️");
+        // MESSAGE
+        typeMessage("mmmm koch kalli kadpidich kalanj🌝");
 
     } else {
-        document.getElementById("msg").innerText = "Think again… you know this 😌";
+        document.getElementById("msg").innerText = "Think properly 😏";
     }
 }
 

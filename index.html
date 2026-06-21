@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>For Devumwol ❤️</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: linear-gradient(to right, #ffccd5, #ffe6f0);
+            padding-top: 80px;
+        }
+
+        .box {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            display: inline-block;
+            box-shadow: 0 0 25px pink;
+        }
+
+        input {
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin-top: 10px;
+            background: pink;
+            border: none;
+            cursor: pointer;
+            border-radius: 10px;
+        }
+
+        #secret {
+            display: none;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="bgmusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="box">
+    <h2>🔐 A little surprise for you, Devumwol ❤️</h2>
+
+    <!-- QUESTION -->
+    <p><b>What did you do that made me fall for you without saying a word? 👀</b></p>
+
+    <input type="text" id="answer" placeholder="Your answer...">
+    <br>
+
+    <button onclick="check()">Unlock</button>
+
+    <p id="msg"></p>
+
+    <!-- SECRET PART -->
+    <div id="secret">
+        <h3>🎉 You unlocked it, Devumwol ❤️</h3>
+
+        <!-- HER IMAGE -->
+        <img src="photo.jpg" id="herpic"
+        style="width:200px; border-radius:15px; margin-top:15px; opacity:0; transition:1s; display:none;">
+
+        <!-- TYPING TEXT -->
+        <p id="typing"></p>
+
+        <!-- FINAL BUTTON -->
+        <div id="final" style="display:none;">
+            <p>Listen and read this slowly 💌</p>
+
+            <a href="love.pdf" target="_blank">
+                <button>Open your surprise 💖</button>
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+function check() {
+    let ans = document.getElementById("answer").value.toLowerCase();
+
+    if(ans.includes("eye")) {
+
+        document.getElementById("secret").style.display = "block";
+        document.getElementById("msg").innerText = "";
+
+        // 🎵 PLAY MUSIC
+        document.getElementById("bgmusic").play();
+
+        // 🖼️ SHOW IMAGE WITH FADE
+        let pic = document.getElementById("herpic");
+        pic.style.display = "block";
+        setTimeout(() => {
+            pic.style.opacity = 1;
+        }, 100);
+
+        // ✍️ TYPING MESSAGE
+        typeMessage("You always did that… and I noticed ❤️");
+
+    } else {
+        document.getElementById("msg").innerText = "Think again… you know this 😌";
+    }
+}
+
+function typeMessage(text) {
+    let i = 0;
+    let speed = 50;
+    let typing = document.getElementById("typing");
+
+    typing.innerHTML = "";
+
+    function type() {
+        if (i < text.length) {
+            typing.innerHTML += text.charAt(i);
+            i++;
+            setTimeout(type, speed);
+        } else {
+            document.getElementById("final").style.display = "block";
+        }
+    }
+
+    type();
+}
+</script>
+
+</body>
+</html>
